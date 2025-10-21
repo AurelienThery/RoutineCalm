@@ -1,0 +1,35 @@
+<!-- filepath: /home/aurelien/routinecalm/app/views/routines/new.html.erb -->
+<div class="max-w-lg mx-auto">
+  <div class="mb-6">
+    <h1 class="text-2xl font-bold text-green-600">
+      <%= @routine.new_record? ? "Créer une routine" : "Modifier la routine" %>
+    </h1>
+    <p class="text-gray-500 text-sm mt-1">
+      Les routines vous aident à structurer vos journées et à améliorer votre bien-être
+    </p>
+  </div>
+
+  <%= form_with model: @routine, local: true do |f| %>
+    <% if @routine.errors.any? %>
+      <div class="bg-red-50 border border-red-200 text-red-700 p-4 rounded mb-4">
+        <h2 class="text-lg font-medium mb-2">Le formulaire contient <%= @routine.errors.count %> erreur(s) :</h2>
+        <ul class="list-disc pl-5">
+          <% @routine.errors.full_messages.each do |message| %>
+            <li><%= message %></li>
+          <% end %>
+        </ul>
+      </div>
+    <% end %>
+
+    <div class="mb-6">
+      <%= f.label :name, "Nom de la routine", class: "block text-gray-700 font-medium mb-2" %>
+      <%= f.text_field :name, class: "w-full border border-gray-300 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-green-500", placeholder: "Ex: Routine matinale, Méditation du soir..." %>
+      <p class="text-gray-500 text-sm mt-1">Choisissez un nom qui vous aidera à identifier facilement cette routine</p>
+    </div>
+
+    <div class="flex items-center justify-between">
+      <%= f.submit @routine.new_record? ? "Créer la routine" : "Mettre à jour", class: "bg-green-600 text-white px-5 py-2 rounded hover:bg-green-700 transition" %>
+      <%= link_to "Annuler", routines_path, class: "text-gray-600 hover:underline" %>
+    </div>
+  <% end %>
+</div>
