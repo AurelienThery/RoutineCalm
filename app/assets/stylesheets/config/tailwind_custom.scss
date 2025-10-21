@@ -1,0 +1,38 @@
+// Personnalisations pour Tailwind CSS
+
+// Variables spécifiques pour les classes Tailwind personnalisées
+$tw-primary: #4D7EA8;
+$tw-secondary: #A8D0E6;
+$tw-accent: #5D9C59;
+$tw-warning: #F9A826;
+$tw-error: #E76F51;
+$tw-dark: #2A363B;
+$tw-light: #F7F9F9;
+$tw-mid-gray: #DADADA;
+
+// Classes utilitaires supplémentaires pour les besoins spécifiques TSA/TDAH
+.tw-sensory-calm {
+  background-color: $tw-light;
+  color: $tw-dark;
+  transition: all 0.3s ease;
+}
+
+.tw-focus-assist {
+  box-shadow: 0 0 0 3px $tw-secondary;
+}
+
+.tw-reduced-motion {
+  transition: none !important;
+  animation: none !important;
+}
+
+.tw-high-contrast {
+  border: 2px solid currentColor;
+  font-weight: 500;
+}
+
+.tw-large-target {
+  padding: 0.75rem 1.25rem;
+  min-height: 2.75rem;
+  min-width: 2.75rem;
+}

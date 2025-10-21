@@ -1,11 +1,8 @@
 <!-- filepath: /home/aurelien/routinecalm/app/views/emotion_entries/new.html.erb -->
-<div class="max-w-lg mx-auto">
-  <div class="mb-6">
-    <h1 class="text-2xl font-bold text-blue-600">Ajouter une nouvelle émotion</h1>
-    <p class="text-gray-500 text-sm mt-1">Enregistrez comment vous vous sentez aujourd'hui</p>
-  </div>
+<div>
+  <h1 class="text-2xl font-bold text-blue-600 mb-6">Ajouter une nouvelle émotion</h1>
 
-  <%= form_with model: @emotion_entry, local: true, class: "space-y-6" do |f| %>
+  <%= form_with model: @emotion_entry, local: true, class: "max-w-md" do |f| %>
     <% if @emotion_entry.errors.any? %>
       <div class="bg-red-50 text-red-700 p-3 rounded mb-4 border border-red-200">
         <h2 class="font-bold mb-2">Le formulaire contient <%= @emotion_entry.errors.count %> erreur(s) :</h2>
@@ -17,69 +14,19 @@
       </div>
     <% end %>
 
-    <div>
-      <%= f.label :date, "Date", class: "block text-gray-700 font-medium mb-2" %>
+    <div class="mb-4">
+      <%= f.label :date, class: "block text-gray-700 font-medium mb-2" %>
       <%= f.date_field :date, class: "w-full px-3 py-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500" %>
     </div>
 
-    <div>
+    <div class="mb-6">
       <%= f.label :emotion, "Émotion ressentie", class: "block text-gray-700 font-medium mb-2" %>
-      <%= f.text_field :emotion, class: "w-full px-3 py-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500", placeholder: "Exemple: joie, tristesse, anxiété...", list: "emotions-list" %>
-      <datalist id="emotions-list">
-        <option value="Joie">
-        <option value="Bonheur">
-        <option value="Contentement">
-        <option value="Tristesse">
-        <option value="Chagrin">
-        <option value="Mélancolie">
-        <option value="Colère">
-        <option value="Frustration">
-        <option value="Irritation">
-        <option value="Anxiété">
-        <option value="Inquiétude">
-        <option value="Stress">
-        <option value="Peur">
-        <option value="Surprise">
-        <option value="Excitation">
-        <option value="Dégoût">
-        <option value="Ennui">
-        <option value="Sérénité">
-        <option value="Calme">
-        <option value="Fatigue">
-        <option value="Enthousiasme">
-        <option value="Fierté">
-        <option value="Gratitude">
-        <option value="Amour">
-      </datalist>
+      <%= f.text_field :emotion, class: "w-full px-3 py-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500", placeholder: "Exemple: joie, tristesse, anxiété..." %>
     </div>
 
-    <div class="mt-4">
-      <p class="text-gray-700 font-medium mb-2">Suggestions d'émotions</p>
-      <div class="grid grid-cols-2 gap-2">
-        <% %w[Joie Tristesse Colère Anxiété Stress Calme Fatigue Enthousiasme].each do |emotion| %>
-          <button type="button" class="emotion-button p-2 border border-gray-300 rounded text-left hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-blue-500" data-emotion="<%= emotion %>">
-            <%= emotion %>
-          </button>
-        <% end %>
-      </div>
-    </div>
-
-    <div class="flex items-center justify-between pt-2">
-      <%= f.submit "Enregistrer", class: "bg-blue-600 text-white px-5 py-2 rounded hover:bg-blue-700 transition" %>
+    <div class="flex items-center justify-between">
+      <%= f.submit "Enregistrer", class: "bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700" %>
       <%= link_to "Retour", emotion_entries_path, class: "text-gray-600 hover:underline" %>
     </div>
   <% end %>
 </div>
-
-<script>
-  document.addEventListener('DOMContentLoaded', function() {
-    const emotionButtons = document.querySelectorAll('.emotion-button');
-    const emotionField = document.querySelector('input[name="emotion_entry[emotion]"]');
-
-    emotionButtons.forEach(function(button) {
-      button.addEventListener('click', function() {
-        emotionField.value = this.getAttribute('data-emotion');
-      });
-    });
-  });
-</script>

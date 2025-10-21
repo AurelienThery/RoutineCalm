@@ -1,0 +1,66 @@
+// Styles spécifiques pour l'accessibilité, adaptés aux besoins TSA/TDAH
+
+// Mode haute lisibilité
+.high-readability {
+  line-height: 1.8;
+  letter-spacing: 0.02em;
+
+  p, li {
+    max-width: 70ch; // Limite la longueur des lignes pour faciliter la lecture
+  }
+}
+
+// Classe pour texte plus grand
+.larger-text {
+  font-size: 110%;
+}
+
+// Classe pour réduire les animations
+.reduced-motion {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+// Classe pour le mode faible stimulation
+.low-stimulation {
+  background-color: #f7f7f7;
+  color: #333;
+
+  .container, .card {
+    background-color: #ffffff;
+    border: 1px solid #eaeaea;
+    box-shadow: none;
+  }
+
+  button, .btn {
+    transition: background-color 0.1s ease;
+  }
+}
+
+// Classe pour augmenter les contrastes
+.high-contrast {
+  background-color: #fff;
+  color: #000;
+
+  button, .btn {
+    border: 2px solid currentColor;
+  }
+
+  .card, .alert, .notification {
+    border: 2px solid #000;
+  }
+}
+
+// Espacement supplémentaire pour les éléments interactifs (facilite le ciblage)
+.spaced-controls {
+  button, .btn, input[type="checkbox"], input[type="radio"] {
+    margin: 0.5rem 0;
+  }
+
+  a:not(.btn) {
+    padding: 0.25rem 0;
+    display: inline-block;
+  }
+}

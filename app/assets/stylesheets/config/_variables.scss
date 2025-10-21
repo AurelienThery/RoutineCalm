@@ -1,0 +1,47 @@
+// Variables pour l'accessibilité et la cohérence visuelle
+
+// Couleurs principales
+// Palette adaptée aux personnes avec hypersensibilité visuelle
+$primary-color: #4D7EA8; // Bleu apaisant
+$secondary-color: #A8D0E6; // Bleu clair
+$accent-color: #5D9C59; // Vert doux
+$warning-color: #F9A826; // Orange (moins agressif que le rouge)
+$error-color: #E76F51; // Corail (moins agressif que le rouge)
+
+// Couleurs neutres
+$dark: #2A363B;
+$light: #F7F9F9;
+$mid-gray: #DADADA;
+
+// Tailles de police adaptées et lisibles
+$font-size-xs: 0.75rem; // 12px
+$font-size-sm: 0.875rem; // 14px
+$font-size-base: 1rem; // 16px
+$font-size-md: 1.125rem; // 18px
+$font-size-lg: 1.25rem; // 20px
+$font-size-xl: 1.5rem; // 24px
+$font-size-2xl: 1.875rem; // 30px
+
+// Espacements
+$spacing-xs: 0.25rem; // 4px
+$spacing-sm: 0.5rem; // 8px
+$spacing-md: 1rem; // 16px
+$spacing-lg: 1.5rem; // 24px
+$spacing-xl: 2rem; // 32px
+$spacing-2xl: 3rem; // 48px
+
+// Bordures arrondies
+$border-radius-sm: 0.25rem;
+$border-radius-md: 0.5rem;
+$border-radius-lg: 0.75rem;
+$border-radius-xl: 1rem;
+
+// Transitions
+$transition-fast: 150ms ease-in-out;
+$transition-medium: 250ms ease-in-out;
+$transition-slow: 350ms ease-in-out;
+
+// Ombres
+$shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+$shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+$shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);

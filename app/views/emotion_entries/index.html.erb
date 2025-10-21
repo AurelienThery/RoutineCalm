@@ -1,121 +1,33 @@
 <!-- filepath: /home/aurelien/routinecalm/app/views/emotion_entries/index.html.erb -->
 <div>
   <div class="flex justify-between items-center mb-6">
-    <div>
-      <h1 class="text-2xl font-bold text-blue-600">Suivi des émotions</h1>
-      <p class="text-gray-500 text-sm mt-1">Gardez une trace de vos émotions quotidiennes</p>
-    </div>
-
-    <div class="flex items-center">
-      <div class="relative mr-2">
-        <input type="date" id="date-filter" class="pl-8 pr-3 py-2 border border-gray-300 rounded text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
-        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-4 h-4 text-gray-500 absolute left-2.5 top-2.5">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25m-18 0A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75m-18 0v-7.5A2.25 2.25 0 015.25 9h13.5A2.25 2.25 0 0121 11.25v7.5m-9-6h.008v.008H12v-.008zM12 15h.008v.008H12V15zm0 2.25h.008v.008H12v-.008zM9.75 15h.008v.008H9.75V15zm0 2.25h.008v.008H9.75v-.008zM7.5 15h.008v.008H7.5V15zm0 2.25h.008v.008H7.5v-.008zm6.75-4.5h.008v.008h-.008v-.008zm0 2.25h.008v.008h-.008V15zm0 2.25h.008v.008h-.008v-.008zm2.25-4.5h.008v.008H16.5v-.008zm0 2.25h.008v.008H16.5V15z" />
-        </svg>
-      </div>
-      <%= link_to new_emotion_entry_path, class: "bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700 transition flex items-center" do %>
-        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-5 h-5 mr-1">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
-        </svg>
-        Ajouter
-      <% end %>
-    </div>
+    <h1 class="text-2xl font-bold text-blue-600">Suivi des émotions</h1>
+    <%= link_to "Ajouter une entrée", new_emotion_entry_path, class: "bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700" %>
   </div>
 
   <% if @emotion_entries.any? %>
     <div class="overflow-x-auto">
-      <table class="min-w-full bg-white rounded-lg overflow-hidden shadow-sm">
+      <table class="min-w-full bg-white rounded-lg overflow-hidden">
         <thead class="bg-gray-100 text-gray-700">
           <tr>
             <th class="py-3 px-4 text-left">Date</th>
             <th class="py-3 px-4 text-left">Émotion</th>
-            <th class="py-3 px-4 text-left sr-only">Actions</th>
           </tr>
         </thead>
-        <tbody class="divide-y divide-gray-200 emotion-entries-list">
+        <tbody class="divide-y divide-gray-200">
           <% @emotion_entries.each do |entry| %>
-            <tr class="hover:bg-gray-50 emotion-entry" data-date="<%= entry.date %>">
+            <tr class="hover:bg-gray-50">
               <td class="py-3 px-4"><%= entry.date.strftime('%d/%m/%Y') %></td>
-              <td class="py-3 px-4">
-                <span class="inline-flex items-center">
-                  <% emoji = case entry.emotion.downcase %>
-                  <% when /joie|heureux|content|bonheur/ %>
-                    😊
-                  <% when /triste|tristesse|malheur|peine/ %>
-                    😢
-                  <% when /colère|énervé|irrité|furieux/ %>
-                    😡
-                  <% when /peur|anxiété|angoisse|inquiet/ %>
-                    😨
-                  <% when /surprise|étonné|choqué/ %>
-                    😲
-                  <% when /dégoût|dégouté/ %>
-                    🤢
-                  <% else %>
-                    😐
-                  <% end %>
-                  <span class="mr-2"><%= emoji %></span>
-                  <%= entry.emotion %>
-                </span>
-              </td>
-              <td class="py-3 px-4 text-right">
-                <!-- On pourrait ajouter des actions ici dans le futur, comme éditer ou supprimer -->
-              </td>
+              <td class="py-3 px-4"><%= entry.emotion %></td>
             </tr>
           <% end %>
         </tbody>
       </table>
     </div>
   <% else %>
-    <div class="text-center py-10 bg-gray-50 rounded-lg border border-gray-200">
-      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-16 h-16 mx-auto text-gray-400 mb-4">
-        <path stroke-linecap="round" stroke-linejoin="round" d="M15.182 15.182a4.5 4.5 0 01-6.364 0M21 12a9 9 0 11-18 0 9 9 0 0118 0zM9.75 9.75c0 .414-.168.75-.375.75S9 10.164 9 9.75 9.168 9 9.375 9s.375.336.375.75zm-.375 0h.008v.015h-.008V9.75zm5.625 0c0 .414-.168.75-.375.75s-.375-.336-.375-.75.168-.75.375-.75.375.336.375.75zm-.375 0h.008v.015h-.008V9.75z" />
-      </svg>
-      <h2 class="text-xl font-medium text-gray-600 mb-2">Aucune émotion enregistrée</h2>
-      <p class="text-gray-500 mb-6">Commencez à suivre vos émotions pour mieux comprendre vos humeurs.</p>
-      <%= link_to new_emotion_entry_path, class: "bg-blue-600 text-white px-6 py-3 rounded hover:bg-blue-700 transition inline-flex items-center" do %>
-        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-5 h-5 mr-2">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
-        </svg>
-        Enregistrer votre première émotion
-      <% end %>
+    <div class="text-center py-10 text-gray-500">
+      <p class="mb-4">Vous n'avez pas encore enregistré d'émotions.</p>
+      <%= link_to "Commencer maintenant", new_emotion_entry_path, class: "text-blue-600 underline" %>
     </div>
   <% end %>
-
-  <div class="mt-8">
-    <h2 class="text-lg font-medium text-gray-700 mb-4">Analyse de vos émotions</h2>
-    <div class="bg-gray-50 p-4 rounded-lg border border-gray-200">
-      <p class="text-center text-gray-500">Les graphiques et statistiques seront disponibles après avoir enregistré plusieurs émotions.</p>
-    </div>
-  </div>
 </div>
-
-<script>
-  document.addEventListener('DOMContentLoaded', function() {
-    const dateFilter = document.getElementById('date-filter');
-
-    if (dateFilter) {
-      dateFilter.addEventListener('input', function() {
-        const selectedDate = this.value;
-        const entries = document.querySelectorAll('.emotion-entry');
-
-        if (selectedDate === '') {
-          // Si aucune date n'est sélectionnée, montrer toutes les entrées
-          entries.forEach(function(entry) {
-            entry.style.display = '';
-          });
-        } else {
-          // Sinon, filtrer par la date sélectionnée
-          entries.forEach(function(entry) {
-            const entryDate = entry.getAttribute('data-date');
-            if (entryDate === selectedDate) {
-              entry.style.display = '';
-            } else {
-              entry.style.display = 'none';
-            }
-          });
-        }
-      });
-    }
-  });
-</script>

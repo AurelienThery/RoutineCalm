@@ -1,0 +1,80 @@
+// Styles pour la page d'exercices de respiration
+
+// Animation de respiration
+.breathing-circle {
+  width: 200px;
+  height: 200px;
+  background-color: $secondary-color;
+  border-radius: 50%;
+  margin: 0 auto;
+  position: relative;
+
+  &.inhale {
+    animation: inhale 4s ease-in forwards;
+  }
+
+  &.hold {
+    animation: none;
+  }
+
+  &.exhale {
+    animation: exhale 4s ease-out forwards;
+  }
+}
+
+@keyframes inhale {
+  from { transform: scale(1); background-color: $secondary-color; }
+  to { transform: scale(1.5); background-color: lighten($secondary-color, 10%); }
+}
+
+@keyframes exhale {
+  from { transform: scale(1.5); background-color: lighten($secondary-color, 10%); }
+  to { transform: scale(1); background-color: $secondary-color; }
+}
+
+// Instructions de respiration
+.breathing-instructions {
+  text-align: center;
+  font-size: 1.5rem;
+  margin-top: 2rem;
+  color: $dark;
+  font-weight: 500;
+}
+
+// Compteur
+.breathing-counter {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 3rem;
+  font-weight: bold;
+  color: $dark;
+}
+
+// Contrôles d'exercice
+.breathing-controls {
+  margin-top: 2rem;
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+
+  button {
+    padding: 0.5rem 1rem;
+    border-radius: 0.25rem;
+    border: none;
+    background-color: $primary-color;
+    color: white;
+    font-weight: 500;
+    cursor: pointer;
+
+    &:hover {
+      background-color: darken($primary-color, 10%);
+    }
+
+    &:disabled {
+      background-color: $mid-gray;
+      cursor: not-allowed;
+    }
+  }
+}

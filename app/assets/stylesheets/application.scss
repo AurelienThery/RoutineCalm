@@ -1,0 +1,30 @@
+// Variables de base
+$primary-color: #4D7EA8;
+$secondary-color: #A8D0E6;
+$accent-color: #5D9C59;
+$warning-color: #F9A826;
+$error-color: #E76F51;
+$dark: #2A363B;
+$light: #F7F9F9;
+$mid-gray: #DADADA;
+
+// Importation des composants
+@import "components/buttons";
+@import "components/accessibility";
+
+// Importation des pages
+@import "pages/breathing";
+@import "pages/home";
+
+// Styles de base
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+  color: #333;
+}
+
+// Accessibilité de base
+*:focus {
+  outline: 3px solid $primary-color;
+  outline-offset: 2px;
+}
